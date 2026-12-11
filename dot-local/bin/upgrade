@@ -101,6 +101,12 @@ if command -v nvim >/dev/null 2>&1; then
 	)
 fi
 
+if command -v pi >/dev/null 2>&1; then
+	(
+		pi update --extensions
+	)
+fi
+
 # Create POST snapshot
 if command -v snapper >/dev/null 2>&1; then
 	POST_NUM=$(sudo snapper -c root create -t post --pre-number "$PRE_NUM" -d "$DESCRIPTION")
