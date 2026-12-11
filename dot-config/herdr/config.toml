@@ -11,7 +11,7 @@ prompt_new_tab_name = false
 
 status_indicators = "symbols"
 [ui.toast]
-delivery = "terminal"
+delivery = "herdr"
 
 [keys]
 # Compatibility spelling: 0.9.1 servers require a scalar prefix;
@@ -80,3 +80,6 @@ height = 16
 [theme]
 name = "terminal"
 auto_switch = false
+
+[ui.sound]
+enabled = false
