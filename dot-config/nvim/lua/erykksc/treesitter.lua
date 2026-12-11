@@ -21,12 +21,11 @@ vim.pack.add({
 	"https://github.com/nvim-treesitter/nvim-treesitter-context",
 })
 
+local treesitter = require("nvim-treesitter")
+treesitter.install({ "stable", "unstable" })
+require("treesitter-context").setup()
 
-local treesitter = require('nvim-treesitter')
-treesitter.install { "stable", "unstable" }
-require('treesitter-context').setup()
-
-vim.api.nvim_create_autocmd('FileType', {
+vim.api.nvim_create_autocmd("FileType", {
 	callback = function(args)
 		if vim.treesitter.language.add(vim.bo[args.buf].filetype) then
 			vim.treesitter.start(args.buf)

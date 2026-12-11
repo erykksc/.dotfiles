@@ -5,10 +5,10 @@ vim.g.have_nerd_font = true
 vim.g.netrw_banner = 1
 -- vim.g.netrw_liststyle = 3
 vim.opt.inccommand = "split" -- Preview substitutions live, as you type!
-vim.opt.cursorline = true    -- Show which line your cursor is on
-vim.opt.scrolloff = 8        -- Minimal number of screen lines to keep above and below the cursor.
-vim.opt.wrap = false         -- Disable line wrapping
-vim.opt.number = true        -- show absolute number on cursor line
+vim.opt.cursorline = true -- Show which line your cursor is on
+vim.opt.scrolloff = 8 -- Minimal number of screen lines to keep above and below the cursor.
+vim.opt.wrap = false -- Disable line wrapping
+vim.opt.number = true -- show absolute number on cursor line
 vim.opt.swapfile = false
 vim.opt.relativenumber = true
 vim.opt.signcolumn = "yes"
@@ -21,19 +21,19 @@ vim.opt.listchars = {
 	nbsp = "␣",
 }
 -- indentation
-vim.opt.tabstop = 4               -- Number of spaces a tab counts for
-vim.opt.shiftwidth = 4            -- Number of spaces for each level of indentation
-vim.opt.softtabstop = 4           -- Number of spaces a <Tab> or <BS> uses while editing
+vim.opt.tabstop = 4 -- Number of spaces a tab counts for
+vim.opt.shiftwidth = 4 -- Number of spaces for each level of indentation
+vim.opt.softtabstop = 4 -- Number of spaces a <Tab> or <BS> uses while editing
 -- misc
 vim.opt.clipboard = "unnamedplus" -- Sync clipboard between OS and Neovim.
-vim.opt.undofile = true           -- Save undo history
+vim.opt.undofile = true -- Save undo history
 vim.opt.ignorecase = true
 vim.opt.smartcase = true
 vim.opt.updatetime = 250 -- Decrease update time
 vim.opt.diffopt = vim.opt.diffopt + { "vertical" }
 vim.o.exrc = true
 
-vim.opt.spelllang = { 'en_us', 'de', 'pl', 'es' }
+vim.opt.spelllang = { "en_us", "de", "pl", "es" }
 
 vim.keymap.set("x", "<leader>p", [["_dP]]) -- greatest remap ever
 vim.keymap.set("n", "<C-k>", vim.cmd.cprev)
@@ -46,19 +46,31 @@ vim.keymap.set("n", "<leader>ep", "<CMD>Explore .<CR>", { desc = "[E]xplore [P]r
 vim.keymap.set("n", "<leader>ef", vim.cmd.Ex, { desc = "[E]xplore [F]ile" })
 
 -- builtin harpoon
-vim.keymap.set('n', '<leader>a', function()
-	vim.cmd('$argadd %')
-	vim.cmd('argdedup')
+vim.keymap.set("n", "<leader>a", function()
+	vim.cmd("$argadd %")
+	vim.cmd("argdedup")
 end)
-vim.keymap.set('n', '<C-1>', function() vim.cmd('silent! 1argument') end)
-vim.keymap.set('n', '<C-2>', function() vim.cmd('silent! 2argument') end)
-vim.keymap.set('n', '<C-3>', function() vim.cmd('silent! 3argument') end)
-vim.keymap.set('n', '<C-4>', function() vim.cmd('silent! 4argument') end)
-vim.keymap.set('n', '<C-5>', function() vim.cmd('silent! 5argument') end)
+vim.keymap.set("n", "<C-1>", function()
+	vim.cmd("silent! 1argument")
+end)
+vim.keymap.set("n", "<C-2>", function()
+	vim.cmd("silent! 2argument")
+end)
+vim.keymap.set("n", "<C-3>", function()
+	vim.cmd("silent! 3argument")
+end)
+vim.keymap.set("n", "<C-4>", function()
+	vim.cmd("silent! 4argument")
+end)
+vim.keymap.set("n", "<C-5>", function()
+	vim.cmd("silent! 5argument")
+end)
 
 -- Highlight when yanking (copying) text
-vim.api.nvim_create_autocmd('TextYankPost', {
-	callback = function() vim.hl.on_yank() end
+vim.api.nvim_create_autocmd("TextYankPost", {
+	callback = function()
+		vim.hl.on_yank()
+	end,
 })
 
 -- Diagnostic Config
@@ -101,7 +113,7 @@ vim.pack.add({
 	"https://github.com/rktjmp/lush.nvim",
 	"https://github.com/uloco/bluloco.nvim",
 	"https://github.com/brianhuster/live-preview.nvim",
-	'https://github.com/tpope/vim-sleuth'
+	"https://github.com/tpope/vim-sleuth",
 })
 
 vim.opt.termguicolors = true
@@ -111,10 +123,10 @@ require("bluloco").setup({
 	terminal = false,
 })
 
-vim.api.nvim_create_autocmd('OptionSet', {
-	pattern = 'background',
+vim.api.nvim_create_autocmd("OptionSet", {
+	pattern = "background",
 	callback = function()
-		vim.cmd.colorscheme('bluloco')
+		vim.cmd.colorscheme("bluloco")
 	end,
 })
 
