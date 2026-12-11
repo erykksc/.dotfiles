@@ -1,4 +1,4 @@
-local wezterm = require 'wezterm'
+local wezterm = require("wezterm")
 local mux = wezterm.mux
 local act = wezterm.action
 
@@ -9,7 +9,7 @@ local function shell_quote(value)
 end
 
 local function basename(path)
-	return path:match('([^/]+)/*$') or path
+	return path:match("([^/]+)/*$") or path
 end
 
 local function has_workspace(name)
@@ -23,7 +23,7 @@ local function has_workspace(name)
 end
 
 function M.notify(window, message)
-	window:toast_notification('WezTerm', message, nil, 4000)
+	window:toast_notification("WezTerm", message, nil, 4000)
 end
 
 function M.remember_previous_workspace(window, target_workspace)
@@ -59,7 +59,7 @@ function M.switch_to_previous_workspace(window, pane)
 	local previous_workspace = wezterm.GLOBAL.previous_workspace
 
 	if not previous_workspace then
-		M.notify(window, 'No previous workspace')
+		M.notify(window, "No previous workspace")
 		return
 	end
 
@@ -69,7 +69,7 @@ function M.switch_to_previous_workspace(window, pane)
 
 	if not has_workspace(previous_workspace) then
 		wezterm.GLOBAL.previous_workspace = nil
-		M.notify(window, 'Previous workspace is no longer available')
+		M.notify(window, "Previous workspace is no longer available")
 		return
 	end
 
@@ -79,24 +79,27 @@ end
 local function get_sessionizer_roots()
 	return {
 		wezterm.home_dir,
-		wezterm.home_dir .. '/dev',
-		wezterm.home_dir .. '/Projects',
-		wezterm.home_dir .. '/Documents',
-		wezterm.home_dir .. '/Documents/TU-Berlin/Master-semester-1',
+		wezterm.home_dir .. "/dev",
+		wezterm.home_dir .. "/Projects",
+		wezterm.home_dir .. "/Documents",
+		wezterm.home_dir .. "/Documents/TU-Berlin/Master-semester-1",
 	}
 end
 
 function M.workspace_name_from_path(path)
-	return basename(path):gsub('%.', '_')
+	return basename(path):gsub("%.", "_")
 end
 
 function M.get_sessionizer_choices()
 	local parts = {}
 	for _, root in ipairs(get_sessionizer_roots()) do
-		table.insert(parts, 'find -L ' .. shell_quote(root) .. ' -mindepth 1 -maxdepth 1 -type d ! -name .worktrees 2>/dev/null')
+		table.insert(
+			parts,
+			"find -L " .. shell_quote(root) .. " -mindepth 1 -maxdepth 1 -type d ! -name .worktrees 2>/dev/null"
+		)
 	end
 
-	local handle = io.popen(table.concat(parts, '; '))
+	local handle = io.popen(table.concat(parts, "; "))
 	if not handle then
 		return {}
 	end
@@ -125,23 +128,26 @@ function M.open_project_picker_action()
 	return wezterm.action_callback(function(window, pane)
 		local choices = M.get_sessionizer_choices()
 		if #choices == 0 then
-			wezterm.log_warn 'OpenSessionizer: no project directories found'
+			wezterm.log_warn("OpenSessionizer: no project directories found")
 			return
 		end
 
-		window:perform_action(act.InputSelector {
-			title = 'Open session',
-			choices = choices,
-			fuzzy = true,
-			fuzzy_description = 'Select a project directory: ',
-			action = wezterm.action_callback(function(inner_window, inner_pane, id, _)
-				if not id then
-					return
-				end
+		window:perform_action(
+			act.InputSelector({
+				title = "Open session",
+				choices = choices,
+				fuzzy = true,
+				fuzzy_description = "Select a project directory: ",
+				action = wezterm.action_callback(function(inner_window, inner_pane, id, _)
+					if not id then
+						return
+					end
 
-				M.open_workspace_layout(inner_window, inner_pane, M.workspace_name_from_path(id), id)
-			end),
-		}, pane)
+					M.open_workspace_layout(inner_window, inner_pane, M.workspace_name_from_path(id), id)
+				end),
+			}),
+			pane
+		)
 	end)
 end
 
@@ -153,23 +159,23 @@ function M.open_workspace_layout(window, pane, name, cwd)
 
 	M.remember_previous_workspace(window, name)
 
-	local nvim_tab, _, mux_window = mux.spawn_window {
+	local nvim_tab, _, mux_window = mux.spawn_window({
 		workspace = name,
 		cwd = cwd,
-		args = { 'nvim' },
-	}
+		args = { "nvim" },
+	})
 
-	local zsh_tab = mux_window:spawn_tab {
+	local zsh_tab = mux_window:spawn_tab({
 		cwd = cwd,
-		args = { 'zsh' },
-	}
+		args = { "zsh" },
+	})
 
-	local opencode_tab = mux_window:spawn_tab { cwd = cwd }
+	local opencode_tab = mux_window:spawn_tab({ cwd = cwd })
 	opencode_tab:active_pane():send_text("opencode\r")
 
-	nvim_tab:set_title 'nvim'
-	zsh_tab:set_title 'zsh'
-	opencode_tab:set_title 'opencode'
+	nvim_tab:set_title("nvim")
+	zsh_tab:set_title("zsh")
+	opencode_tab:set_title("opencode")
 	nvim_tab:activate()
 	M.switch_workspace(window, pane, { name = name })
 end
@@ -195,14 +201,14 @@ function M.get_workspace_choices(active_workspace)
 		end
 
 		included[workspace] = true
-		local suffix = ''
+		local suffix = ""
 		if workspace == active_workspace then
-			suffix = ' (active)'
+			suffix = " (active)"
 		end
 
 		table.insert(choices, {
 			id = workspace,
-			label = string.format('%s: %d tabs%s', workspace, num_tabs_by_workspace[workspace] or 0, suffix),
+			label = string.format("%s: %d tabs%s", workspace, num_tabs_by_workspace[workspace] or 0, suffix),
 		})
 	end
 
@@ -221,19 +227,22 @@ function M.workspace_switcher_action()
 		local active_workspace = window:active_workspace()
 		local choices = M.get_workspace_choices(active_workspace)
 
-		window:perform_action(act.InputSelector {
-			title = 'Switch workspace',
-			choices = choices,
-			fuzzy = true,
-			fuzzy_description = 'Select a workspace: ',
-			action = wezterm.action_callback(function(inner_window, inner_pane, id, _)
-				if not id then
-					return
-				end
+		window:perform_action(
+			act.InputSelector({
+				title = "Switch workspace",
+				choices = choices,
+				fuzzy = true,
+				fuzzy_description = "Select a workspace: ",
+				action = wezterm.action_callback(function(inner_window, inner_pane, id, _)
+					if not id then
+						return
+					end
 
-				M.switch_workspace(inner_window, inner_pane, { name = id })
-			end),
-		}, pane)
+					M.switch_workspace(inner_window, inner_pane, { name = id })
+				end),
+			}),
+			pane
+		)
 	end)
 end
 

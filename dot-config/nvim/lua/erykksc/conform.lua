@@ -90,8 +90,8 @@ require("conform").setup({
 			stdin = true,
 		},
 		caddy = {
-			command = 'caddy',
-			args = { 'fmt', '-' },
+			command = "caddy",
+			args = { "fmt", "-" },
 			stdin = true,
 		},
 	},
