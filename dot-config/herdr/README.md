@@ -81,27 +81,27 @@ the compatibility spelling accepted by herdr 0.9.3. It lets the running 0.9.1
 server read the config while the 0.9.3 client handles both prefixes. The older
 server may report that it ignores `keys.extra_prefixes`; the client still uses it. The first column below retains every modified native default.
 
-| Action | Herdr default | Added shortcut |
-| --- | --- | --- |
-| Side-by-side split | P v | P % |
-| Stacked split | P - | P " |
-| Rename tab | P Shift+T | P , |
-| Detach | P q | P d |
-| Close tab | P Shift+X | P & |
-| New tab | P c | Ctrl+Shift+T |
-| Previous / next tab | P p / P n | Ctrl+PageUp / Ctrl+PageDown |
-| Tab 1–9 | P 1–9 | Alt+1–9 |
-| Workspace 1–9 | Unbound | Ctrl+1–9 |
-| Reorder tab backward / forward | Unbound | Ctrl+Shift+PageUp / Ctrl+Shift+PageDown |
-| Focus left / down / up / right | P h/j/k/l | P Left/Down/Up/Right; Alt+H/J/K/L |
-| Swap left / down / up / right | P Shift+H/J/K/L | Alt+Shift+H/J/K/L |
-| Close pane | P x | Ctrl+Shift+W |
-| Create Git worktree from selected workspace | Unbound | P Shift+G |
-| Remove selected worktree checkout | Unbound | P Shift+Backspace |
-| Focus/create lazygit tab | Unbound | Alt+G |
-| New dotfiles Neovim tab | Unbound | Ctrl+Shift+. |
-| Open generic project layout in current workspace | Unbound | P Shift+F |
-| Move pane to new/existing tab | Unbound | P ! |
+| Action                                           | Herdr default   | Added shortcut                          |
+| ------------------------------------------------ | --------------- | --------------------------------------- |
+| Side-by-side split                               | P v             | P %                                     |
+| Stacked split                                    | P -             | P "                                     |
+| Rename tab                                       | P Shift+T       | P ,                                     |
+| Detach                                           | P q             | P d                                     |
+| Close tab                                        | P Shift+X       | P &                                     |
+| New tab                                          | P c             | Ctrl+Shift+T                            |
+| Previous / next tab                              | P p / P n       | Ctrl+PageUp / Ctrl+PageDown             |
+| Tab 1–9                                          | P 1–9           | Alt+1–9                                 |
+| Workspace 1–9                                    | Unbound         | Ctrl+1–9                                |
+| Reorder tab backward / forward                   | Unbound         | Ctrl+Shift+PageUp / Ctrl+Shift+PageDown |
+| Focus left / down / up / right                   | P h/j/k/l       | P Left/Down/Up/Right; Alt+H/J/K/L       |
+| Swap left / down / up / right                    | P Shift+H/J/K/L | Alt+Shift+H/J/K/L                       |
+| Close pane                                       | P x             | Ctrl+Shift+W                            |
+| Create Git worktree from selected workspace      | Unbound         | P Shift+G                               |
+| Remove selected worktree checkout                | Unbound         | P Shift+Backspace                       |
+| Focus/create lazygit tab                         | Unbound         | Alt+G                                   |
+| New dotfiles Neovim tab                          | Unbound         | Ctrl+Shift+.                            |
+| Open generic project layout in current workspace | Unbound         | P Shift+F                               |
+| Move pane to new/existing tab                    | Unbound         | P !                                     |
 
 Herdr 0.9.3 does not parse PageUp/PageDown key names. The four kitty `send_key`
 mappings translate those physical shortcuts to Ctrl+Alt+Left/Right and
@@ -119,10 +119,6 @@ Otherwise it creates one in the originating pane's directory. Ctrl+Shift+.
 always creates a `dotfiles` tab in `$HOME/.dotfiles`. Applications run only in
 the new pane's interactive shell; quitting returns to that shell. New tabs
 inherit the source directory and open without a naming prompt.
-
-P Shift+G creates a Git worktree from the selected workspace. Herdr opens it as
-a grouped workspace and prompts for the branch name. P Shift+Backspace removes
-the selected managed worktree checkout after confirmation; Git keeps its branch.
 
 P Shift+F adds the generic Kitty session layout to the current Herdr workspace,
 using the focused pane's directory for new tabs. It ensures the workspace has
