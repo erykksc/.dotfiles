@@ -43,6 +43,7 @@ pitchfork = "latest"
 "github:watchexec/watchexec" = "latest"
 "github:shuv1337/rex-rune" = "latest"
 opencode = "latest"
+delta = "latest"
 
 [settings]
 minimum_release_age_excludes = ["codex", "antigravity-cli", "pi"]
