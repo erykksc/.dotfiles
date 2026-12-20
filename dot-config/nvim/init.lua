@@ -25,6 +25,12 @@ vim.opt.tabstop = 4               -- Number of spaces a tab counts for
 vim.opt.shiftwidth = 4            -- Number of spaces for each level of indentation
 vim.opt.softtabstop = 4           -- Number of spaces a <Tab> or <BS> uses while editing
 -- misc
+-- Use the client terminal's clipboard in SSH and Rex sessions.
+local is_ssh = vim.env.SSH_CONNECTION ~= nil or vim.env.SSH_TTY ~= nil
+local is_rex = vim.env.TERM_PROGRAM == "rex" or vim.env.TERM == "xterm-rex"
+if is_ssh or is_rex then
+	vim.g.clipboard = "osc52"
+end
 vim.opt.clipboard = "unnamedplus" -- Sync clipboard between OS and Neovim.
 vim.opt.undofile = true           -- Save undo history
 vim.opt.ignorecase = true
