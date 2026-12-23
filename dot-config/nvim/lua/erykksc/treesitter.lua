@@ -3,8 +3,16 @@ vim.api.nvim_create_autocmd("PackChanged", {
 	desc = "Handle nvim-treesitter updates",
 	group = vim.api.nvim_create_augroup("nvim-treesitter-pack-changed-update-handler", { clear = true }),
 	callback = function(event)
-		if event.data.kind == "update" and event.data.spec.name == "nvim-treesitter" then
-			vim.notify("nvim-treesitter updated, running TSUpdate...", vim.log.levels.INFO)
+		local kind = event.data.kind
+		if (kind == "update" or kind == "install") and event.data.spec.name == "nvim-treesitter" then
+			-- Drop cached modules so TSUpdate uses the freshly updated parser registry
+			-- instead of the old one still in package.loaded.
+			for name in pairs(package.loaded) do
+				if name == "nvim-treesitter" or name:match("^nvim%-treesitter%.") then
+					package.loaded[name] = nil
+				end
+			end
+			vim.notify("nvim-treesitter " .. kind .. ", running TSUpdate...", vim.log.levels.INFO)
 			---@diagnostic disable-next-line: param-type-mismatch
 			local ok = pcall(vim.cmd, "TSUpdate")
 			if ok then
