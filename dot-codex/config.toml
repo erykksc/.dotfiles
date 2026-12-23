@@ -1,4 +1,4 @@
-model = "gpt-6.1-sol"
+model = "gpt-6.2-sol"
 model_reasoning_effort = "high"
 plan_mode_reasoning_effort = "high"
 approvals_reviewer = "auto_review"
@@ -136,6 +136,15 @@ trust_level = "trusted"
 [projects."/home/erykksc/dev/gnome-shell-extension-task-widget"]
 trust_level = "trusted"
 
+[projects."/home/erykksc/dev/Terminal-Tetris"]
+trust_level = "trusted"
+
+[projects."/home/erykksc/dev/advent-of-code-2026"]
+trust_level = "trusted"
+
+[projects."/home/erykksc/dev/adam-portfolio"]
+trust_level = "trusted"
+
 [tui]
 theme = "bluloco-dark"
 pet = "disabled"
@@ -225,8 +234,8 @@ trusted_hash = "sha256:d95c85058e89d12b78d5ed80b6ca8c5f7c06954fc367115151cf3b32e
 enabled = true
 
 [hooks.state."/home/erykksc/.codex/hooks.json:user_prompt_submit:0:0"]
-trusted_hash = "sha256:87cace11d27db7b96a9bf3e4bf1e3eccee04993fe213fb7812f9f8d67aa0a458"
-enabled = false
+trusted_hash = "sha256:81ea4503b8be61f0eafa3da0080a64145c30933537f05e1c68e1e2fbcac11ffe"
+enabled = true
 
 [hooks.state."/home/erykksc/.codex/hooks.json:subagent_start:0:0"]
 trusted_hash = "sha256:7ff652386645a449943ded93154c2036fc2f10226a66e02adc5b7e6ca2dcd5c2"
@@ -241,5 +250,5 @@ trusted_hash = "sha256:49689c233cdfa149b0b3c24b08f42aeef52fdc6ba109dcf2e4f1c9014
 enabled = false
 
 [hooks.state."/home/erykksc/.codex/hooks.json:session_start:1:0"]
-trusted_hash = "sha256:d95c85058e89d12b78d5ed80b6ca8c5f7c06954fc367115151cf3b32edec34fc"
+trusted_hash = "sha256:949317e59d8c6275facf9417b49e49705f3a5045eeb54b51c2fc4c837bbbfae2"
 
