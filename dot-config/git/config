@@ -38,3 +38,5 @@
 	gpgsign = true
 [mergetool]
 	keepBackup = false
+[gpg "ssh"]
+	allowedSignersFile = /home/erykksc/.ssh/allowed_signers
