@@ -44,6 +44,7 @@ pitchfork = "latest"
 "github:shuv1337/rex-rune" = "latest"
 opencode = "latest"
 delta = "latest"
+yazi = "latest"
 
 [settings]
 minimum_release_age_excludes = ["codex", "antigravity-cli", "pi"]
