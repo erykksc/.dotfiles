@@ -119,8 +119,11 @@ vim.pack.add({
 	"https://github.com/rktjmp/lush.nvim",
 	"https://github.com/uloco/bluloco.nvim",
 	"https://github.com/brianhuster/live-preview.nvim",
+	"https://github.com/stevearc/oil.nvim",
 	"https://github.com/tpope/vim-sleuth",
 })
+
+require("oil").setup({ default_file_explorer = false })
 
 vim.opt.termguicolors = true
 
