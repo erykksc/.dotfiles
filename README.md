@@ -50,6 +50,16 @@ stow .
 
 Codex uses `~/.codex` by default; `CODEX_HOME` is not set by these dotfiles.
 
+### Rex skills
+
+`stow .` installs these skills into `~/.agents/skills/` and links them into
+`~/.claude/skills/`. Run `/reload` in an open Pi session to pick them up.
+
+- [rex-task](dot-agents/skills/rex-task/SKILL.md): run and wait for finite jobs
+  you would otherwise background and poll, or run in a separate Rex pane or tab.
+- [rex-service](dot-agents/skills/rex-service/SKILL.md): manage and hand off
+  long-lived services such as dev servers and watchers in Rex.
+
 ### Mac App Store
 
 Sign in to mac app store manually
