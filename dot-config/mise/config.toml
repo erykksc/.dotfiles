@@ -45,6 +45,7 @@ pitchfork = "latest"
 opencode = "latest"
 delta = "latest"
 yazi = "latest"
+atuin = "latest"
 
 [settings]
 minimum_release_age_excludes = ["codex", "antigravity-cli", "pi"]
