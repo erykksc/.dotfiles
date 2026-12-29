@@ -175,6 +175,10 @@ source = "/home/erykksc/.codex/.tmp/bundled-marketplaces/openai-bundled"
 source_type = "local"
 source = "/home/erykksc/.cache/codex-runtimes/codex-primary-runtime/plugins/openai-primary-runtime"
 
+[marketplaces.atuin-local]
+source_type = "local"
+source = "/home/erykksc/.atuin/integrations/ai-harness/codex/3d41720eb380f93a/build"
+
 [plugins."codex-app-tools@openai-bundled"]
 enabled = true
 
@@ -200,6 +204,9 @@ enabled = true
 enabled = true
 
 [plugins."browser@openai-bundled"]
+enabled = true
+
+[plugins."atuin@atuin-local"]
 enabled = true
 
 [features]
@@ -261,4 +268,32 @@ trusted_hash = "sha256:b9605fbce098da8414ea7f8ee6889f4869144dc420ef32dfcd82b0c9f
 
 [hooks.state."/home/erykksc/.codex/hooks.json:user_prompt_submit:1:0"]
 trusted_hash = "sha256:93e3248229b008caadafc1b65a2dec54bd046dedd5c478f9cf4178d68e4c38ed"
+
+[hooks.state."atuin@atuin-local:hooks/hooks.json:pre_tool_use:0:0"]
+trusted_hash = "sha256:4a9b5365df6560338bde5731111cd60f5102ebfd3dde924d96750b061bfa507c"
+trusted_content_hash = "sha256:7c44a1a4b4afc8c7de9918d73c9fbd3ee662e2c760681341f6e7d252e39af40d"
+
+[hooks.state."atuin@atuin-local:hooks/hooks.json:pre_tool_use:1:0"]
+trusted_hash = "sha256:3479dea0aa7ab838805999ede1e10dc46600cf6a55fd7c436aae9c5326e78624"
+trusted_content_hash = "sha256:7c44a1a4b4afc8c7de9918d73c9fbd3ee662e2c760681341f6e7d252e39af40d"
+
+[hooks.state."atuin@atuin-local:hooks/hooks.json:post_tool_use:0:0"]
+trusted_hash = "sha256:e8a946acaa497238411dae750cd9a70ad22ed52b80de7ec02109634f1b91df87"
+trusted_content_hash = "sha256:7c44a1a4b4afc8c7de9918d73c9fbd3ee662e2c760681341f6e7d252e39af40d"
+
+[hooks.state."atuin@atuin-local:hooks/hooks.json:post_tool_use:1:0"]
+trusted_hash = "sha256:18ec35fe90f0cb4898d5f67b374fc343560999cc784c3cdebdb594c5d7967b9c"
+trusted_content_hash = "sha256:7c44a1a4b4afc8c7de9918d73c9fbd3ee662e2c760681341f6e7d252e39af40d"
+
+[hooks.state."atuin@atuin-local:hooks/hooks.json:session_start:0:0"]
+trusted_hash = "sha256:6a576505c7f5e6e252e697823544e46246e8db1d79be27300ffceeba7f7fe68c"
+trusted_content_hash = "sha256:7c44a1a4b4afc8c7de9918d73c9fbd3ee662e2c760681341f6e7d252e39af40d"
+
+[hooks.state."atuin@atuin-local:hooks/hooks.json:user_prompt_submit:0:0"]
+trusted_hash = "sha256:9aab27622dfb7b3ccdbeebf12873b078c07e80ea74866453c2d114eab3381525"
+trusted_content_hash = "sha256:7c44a1a4b4afc8c7de9918d73c9fbd3ee662e2c760681341f6e7d252e39af40d"
+
+[hooks.state."atuin@atuin-local:hooks/hooks.json:stop:0:0"]
+trusted_hash = "sha256:8181acf66dde49dabd8266fc23df36cd8ca7d93e53d1e1d468a922c4603c9425"
+trusted_content_hash = "sha256:7c44a1a4b4afc8c7de9918d73c9fbd3ee662e2c760681341f6e7d252e39af40d"
 
